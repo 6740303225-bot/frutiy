@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Copy of Fruit Frenzy",
+  "description": "A vibrant, local multiplayer game where players compete to catch falling fruits while avoiding poison. The game features a shared screen and is controlled by multiple players on the same keyboard. Dynamic in-game events are powered by the Gemini API to add exciting twists to the gameplay.",
+  "requestFramePermissions": []
+}
