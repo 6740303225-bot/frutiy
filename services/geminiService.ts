@@ -2,11 +2,20 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { SpecialEventType } from '../types';
 
-if (!process.env.API_KEY) {
+let ai: GoogleGenAI | null = null;
+
+// Conditionally initialize the Gemini AI client only if an API key is available.
+// This prevents the application from crashing if the API_KEY is not set.
+if (process.env.API_KEY) {
+  try {
+    ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  } catch (error) {
+    console.error("Failed to initialize GoogleGenAI, Gemini features will be disabled.", error);
+    ai = null;
+  }
+} else {
   console.warn("API_KEY environment variable not set. Gemini API features will be disabled.");
 }
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
 
 const model = 'gemini-2.5-flash';
 
@@ -30,9 +39,11 @@ const schema = {
 };
 
 export const fetchSpecialEvent = async (): Promise<{ title: string; description: string; type: SpecialEventType } | null> => {
-  if (!process.env.API_KEY) {
+  // If the AI client isn't initialized, we can't fetch an event.
+  if (!ai) {
     return null;
   }
+
   try {
     const response = await ai.models.generateContent({
       model,
